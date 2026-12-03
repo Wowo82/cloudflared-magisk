@@ -22,6 +22,10 @@ else
 fi
 
 echo ""
+echo "===== 保持唤醒 ====="
+"$MODDIR/keepawake.sh" status 2>/dev/null | sed 's/^/  /'
+
+echo ""
 echo "===== token ====="
 TOKEN=$(tr -d ' \t\r\n' < /data/adb/modules/cloudflared_tunnel/token.txt 2>/dev/null)
 if [ -z "$TOKEN" ]; then

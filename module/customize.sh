@@ -22,6 +22,8 @@ set_perm "$MODPATH/rinetd" 0 0 0755
 set_perm "$MODPATH/webui" 0 0 0755
 set_perm "$MODPATH/service.sh" 0 0 0755
 set_perm "$MODPATH/forward.sh" 0 0 0755
+set_perm "$MODPATH/update-source.sh" 0 0 0755
+set_perm "$MODPATH/keepawake.sh" 0 0 0755
 set_perm "$MODPATH/restart.sh" 0 0 0755
 set_perm "$MODPATH/uninstall.sh" 0 0 0755
 set_perm "$MODPATH/action.sh" 0 0 0755

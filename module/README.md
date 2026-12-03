@@ -32,6 +32,31 @@
 
 接口：`/api/ingress`、`/api/log`、`/health`。只读，无写接口。
 
+## 保持唤醒
+
+手机当服务器最怕系统打盹：屏幕一灭，Doze 就把网络和后台进程一起掐了，表现就是所有域名突然 502。模块默认开启保持唤醒：
+
+- 持有内核 wakelock `cloudflared_keepawake`，阻止系统进入 suspend
+- `dumpsys deviceidle disable` 关掉 Doze
+- 每 60 秒自检一次，被系统清掉就重新拿回来
+
+配置在 `webui.conf`：
+
+```sh
+KEEP_AWAKE=1    # 0 关闭
+KEEP_SCREEN=0   # 1 = 充电时屏幕常亮（默认只保 CPU 不休眠）
+```
+
+手动控制 / 查看：
+
+```sh
+su -c "sh /data/adb/modules/cloudflared_tunnel/keepawake.sh status"
+su -c "sh /data/adb/modules/cloudflared_tunnel/keepawake.sh off"
+su -c "sh /data/adb/modules/cloudflared_tunnel/keepawake.sh on"
+```
+
+面板「概览」页会显示「保持唤醒 已开启/未开启」，模块卡片的「操作」按钮也会打印状态。
+
 ## 远程更新
 
 `module.prop` 里的 `updateJson=` 指向一份 JSON，管理器会比对 `versionCode`，有新版就在模块页亮更新按钮。

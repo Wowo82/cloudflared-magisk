@@ -48,6 +48,11 @@ if ! pidof webui >/dev/null 2>&1; then
   log "WebUI(Rust) 已拉起，端口 $WEBP"
 fi
 
+# 保持唤醒（防 Doze/休眠把进程掐掉；webui.conf 里 KEEP_AWAKE=0 可关）
+pkill -f "$MODDIR/keepawake.sh" 2>/dev/null
+"$MODDIR/keepawake.sh" daemon >> "$MODDIR/keepawake.log" 2>&1 &
+log "保持唤醒守护已启动"
+
 # 可选：本地端口转发（forward.txt → rinetd），默认没有规则
 "$MODDIR/forward.sh" restart >/dev/null 2>&1
 

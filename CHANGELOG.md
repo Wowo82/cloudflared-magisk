@@ -1,3 +1,9 @@
+## rust8 · 20261117
+
+- 新增保持唤醒：持有内核 wakelock + 关闭 Doze，每 60 秒自检重取，避免息屏后全部入口 502
+- `webui.conf` 新增 `KEEP_AWAKE` / `KEEP_SCREEN`，可用 `keepawake.sh on|off|status` 手动控制
+- 面板概览新增「保持唤醒」状态行，模块操作按钮输出保持唤醒详情
+
 # Changelog
 
 ## 2026.11.2-rust7 (20261116)
