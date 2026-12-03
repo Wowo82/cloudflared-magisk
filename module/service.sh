@@ -41,12 +41,12 @@ fi
 # 启动 WebUI（Rust，只读公网入口页）
 pkill -f "$MODDIR/webui.sh" 2>/dev/null
 pkill -f "busybox httpd" 2>/dev/null
-if ! pidof webui >/dev/null 2>&1; then
-  WEBP=8088
-  [ -f "$MODDIR/webui.conf" ] && . "$MODDIR/webui.conf" && WEBP=${WEBUI_PORT:-8088}
-  CF_PORT="$WEBP" "$MODDIR/webui" >> "$MODDIR/webui.log" 2>&1 &
-  log "WebUI(Rust) 已拉起，端口 $WEBP"
-fi
+pkill -f "$MODDIR/webui-daemon.sh" 2>/dev/null
+P=$(pidof webui 2>/dev/null); [ -n "$P" ] && kill $P 2>/dev/null
+"$MODDIR/webui-daemon.sh" >/dev/null 2>&1 &
+WEBP=8088
+[ -f "$MODDIR/webui.conf" ] && . "$MODDIR/webui.conf" && WEBP=${WEBUI_PORT:-8088}
+log "WebUI(Rust) 守护已启动，端口 $WEBP"
 
 # 保持唤醒（防 Doze/休眠把进程掐掉；webui.conf 里 KEEP_AWAKE=0 可关）
 pkill -f "$MODDIR/keepawake.sh" 2>/dev/null

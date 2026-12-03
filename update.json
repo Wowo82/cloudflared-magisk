@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.2-rust8",
-  "versionCode": 20261117,
-  "zipUrl": "https://github.com/Wowo82/cloudflared-magisk/releases/download/rust8/cloudflared-magisk.zip",
+  "version": "2026.11.2-rust9",
+  "versionCode": 20261118,
+  "zipUrl": "https://github.com/Wowo82/cloudflared-magisk/releases/download/rust9/cloudflared-magisk.zip",
   "changelog": "https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/CHANGELOG.md"
 }

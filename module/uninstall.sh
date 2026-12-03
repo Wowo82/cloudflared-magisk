@@ -6,6 +6,7 @@ esac
 [ -x "$MODDIR/keepawake.sh" ] && "$MODDIR/keepawake.sh" off >/dev/null 2>&1
 pkill -f "$MODDIR/keepawake.sh" 2>/dev/null
 pkill -f cloudflared 2>/dev/null || killall cloudflared 2>/dev/null
+pkill -f "$MODDIR/webui-daemon.sh" 2>/dev/null
 P=$(pidof webui 2>/dev/null); [ -n "$P" ] && kill $P 2>/dev/null
 pkill -f "busybox httpd" 2>/dev/null
 P=$(pidof rinetd 2>/dev/null); [ -n "$P" ] && kill $P 2>/dev/null
