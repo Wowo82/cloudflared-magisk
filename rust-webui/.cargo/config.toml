@@ -1,0 +1,3 @@
+[target.aarch64-linux-android]
+# 需要 NDK 的 clang 在 PATH 里（build.sh 会加）
+linker = "aarch64-linux-android24-clang"

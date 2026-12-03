@@ -1,0 +1,5 @@
+*.zip
+token.txt
+webui.log
+cloudflared.log
+target/
