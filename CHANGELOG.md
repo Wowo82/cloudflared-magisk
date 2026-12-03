@@ -3,6 +3,7 @@
 ## 2026.11.2-rust7 (20261116)
 
 - 面板支持远程更新检查所需的 updateJson（Magisk / KernelSU 原生更新）
+- 更新源主备：jsDelivr 为主、GitHub raw 为备，`update-source.sh` 一键切换
 - 关于页显示当前更新源
 - 发布脚本 release.sh：打包、算 sha256、生成 update.json，默认排除 token.txt
 

@@ -34,20 +34,27 @@
 
 ## 远程更新
 
-`module.prop` 里的 `updateJson=` 指向一份 JSON，管理器会比对 `versionCode`：
+`module.prop` 里的 `updateJson=` 指向一份 JSON，管理器会比对 `versionCode`，有新版就在模块页亮更新按钮。
 
-```json
-{"version":"2026.11.2-custom","versionCode":20261115,
- "zipUrl":"https://example.com/cloudflared-magisk.zip","changelog":""}
-```
+**主备两个源**（同一份内容，二选一挂载）：
 
-仓库根的 `release.sh` 负责打包并生成 update.json：
+| 源 | 地址 |
+| --- | --- |
+| 主（默认） | `https://cdn.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json` |
+| 备 | `https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/update.json` |
+
+主源挂了切备用：
 
 ```sh
-ZIP_URL=https://example.com/cloudflared-magisk.zip ./release.sh
+su -c "sh /data/adb/modules/cloudflared_tunnel/update-source.sh github"
+su -c "sh /data/adb/modules/cloudflared_tunnel/update-source.sh status"
 ```
 
-zipUrl 必须直链；公开 Release 前先删掉 `token.txt`（安装脚本会保留设备上已有的 token）。
+说明：
+
+- jsDelivr 国内一般可直连，但 `@main` 有缓存（最长 12 小时）；发版后可访问 `https://purge.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json` 立即刷新
+- GitHub raw 是权威源、无缓存，但国内经常连不上
+- 两个地址返回同一份 update.json，`zipUrl` 都指向 GitHub Release 资产；如果 Release 下载也被墙，把 zip 放到自己的静态站再改 `zipUrl` 即可
 
 ## 可选转发
 
