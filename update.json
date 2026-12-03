@@ -2,5 +2,5 @@
   "version": "2026.11.2-rust7",
   "versionCode": 20261116,
   "zipUrl": "https://github.com/Wowo82/cloudflared-magisk/releases/download/rust7/cloudflared-magisk.zip",
-  "changelog": "https://cdn.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/CHANGELOG.md"
+  "changelog": "https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/CHANGELOG.md"
 }
