@@ -65,10 +65,10 @@ su -c "sh /data/adb/modules/cloudflared_tunnel/keepawake.sh on"
 
 | 源 | 地址 |
 | --- | --- |
-| 主（默认） | `https://cdn.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json` |
-| 备 | `https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/update.json` |
+| 主（默认） | `https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/update.json` |
+| 备 | `https://cdn.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json` |
 
-主源挂了切备用：
+主源连不上时切备用：
 
 ```sh
 su -c "sh /data/adb/modules/cloudflared_tunnel/update-source.sh github"
@@ -79,6 +79,7 @@ su -c "sh /data/adb/modules/cloudflared_tunnel/update-source.sh status"
 
 - jsDelivr 国内一般可直连，但 `@main` 有缓存（最长 12 小时）；发版后可访问 `https://purge.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json` 立即刷新
 - GitHub raw 是权威源、无缓存，但国内经常连不上
+- 主源实时、无缓存；备源国内可直连但有缓存（最长 12 小时）
 - 两个地址返回同一份 update.json，`zipUrl` 都指向 GitHub Release 资产；如果 Release 下载也被墙，把 zip 放到自己的静态站再改 `zipUrl` 即可
 
 ## 可选转发

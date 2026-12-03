@@ -4,4 +4,4 @@ version=2026.11.2-rust8
 versionCode=20261117
 author=you
 description=开机自启 cloudflared，把本机服务通过 Cloudflare Tunnel 暴露到公网，无需公网 IP。自带 Rust WebUI（8088，仅局域网；概览/规则/日志/关于，按 HTTP 状态码判断健康）。token 放 /data/adb/modules/cloudflared_tunnel/token.txt。
-updateJson=https://cdn.jsdelivr.net/gh/Wowo82/cloudflared-magisk@main/update.json
+updateJson=https://raw.githubusercontent.com/Wowo82/cloudflared-magisk/main/update.json
